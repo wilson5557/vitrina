@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bruma — Vitrina</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS EDITORIALES (CASA EDITORIAL DE INMUEBLES - BRUMA)
+       Paleta estricta:
+       - Papel: #F4EFE6
+       - Tinta: #1C1917
+       - Verde bosque: #1F4D3A
+       - Latón: #A68456
+       - Crema tarjetas: #FFFCF7
+       - Borde crema: #E6DFD2
+       ========================================================================== */
+    :root {
+      --bg-paper: #F4EFE6;
+      --bg-cream: #FFFCF7;
+      --bg-sand: #EFE8DC;
+      --border-cream: #E6DFD2;
+      --border-strong: #D5CBB8;
+
+      --ink-primary: #1C1917;
+      --ink-secondary: #57534E;
+      --ink-muted: #78716C;
+
+      --forest: #1F4D3A;
+      --forest-dark: #16382A;
+      --forest-tint: #EAEFE9;
+
+      --brass: #A68456;
+
+      --font-serif: Georgia, Palatino, "Palatino Linotype", "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --radius-pill: 9999px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       MARCA EDITORIAL (SVG BR + BRUMA EN SERIF + VITRINA)
+       ========================================================================== */
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--bg-cream);
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--bg-cream);
+      line-height: 1.1;
+    }
+
+    .brand-title.dark {
+      color: var(--ink-primary);
+    }
+
+    .brand-subtitle {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--bg-cream);
+      opacity: 0.85;
+      margin-top: 3px;
+      line-height: 1;
+    }
+
+    .brand-subtitle.dark {
+      color: var(--ink-secondary);
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       BARRA SUPERIOR VERDE BOSQUE (A TODO EL ANCHO)
+       ========================================================================== */
+    .top-bar {
+      width: 100%;
+      background-color: var(--forest);
+      color: var(--bg-cream);
+      border-bottom: 1px solid var(--forest-dark);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .top-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Filtros Todas / Venta / Alquiler sobre verde bosque */
+    .filter-group {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(255, 252, 247, 0.28);
+      border-radius: var(--radius-md);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .filter-btn {
+      border: none;
+      background: transparent;
+      color: var(--bg-cream);
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      opacity: 0.85;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      opacity: 1;
+      background-color: rgba(255, 252, 247, 0.1);
+    }
+
+    .filter-btn.active {
+      background-color: var(--bg-cream);
+      color: var(--forest);
+      font-weight: 600;
+      opacity: 1;
+    }
+
+    /* Selector ES | EN (activo marcado en latón #A68456 sobre verde bosque) */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(255, 252, 247, 0.28);
+      border-radius: var(--radius-md);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--bg-cream);
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      opacity: 0.85;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      opacity: 1;
+    }
+
+    .lang-btn.active {
+      background-color: var(--brass);
+      color: var(--bg-cream);
+      opacity: 1;
+    }
+
+    /* Selector ES | EN sobre fondo crema (en tarjeta de ingreso) */
+    .lang-switch-cream {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-cream);
+      background-color: var(--bg-paper);
+      border-radius: var(--radius-md);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-switch-cream .lang-btn {
+      color: var(--ink-secondary);
+      opacity: 1;
+    }
+
+    .lang-switch-cream .lang-btn.active {
+      background-color: var(--brass);
+      color: var(--bg-cream);
+    }
+
+    /* Botón crema en barra verde bosque */
+    .btn-cream {
+      height: 36px;
+      padding: 0 16px;
+      background-color: var(--bg-cream);
+      color: var(--forest);
+      border: 1px solid var(--bg-cream);
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-cream:hover {
+      background-color: var(--bg-paper);
+    }
+
+    /* Botón verde bosque */
+    .btn-forest {
+      height: 40px;
+      padding: 0 18px;
+      background-color: var(--forest);
+      color: var(--bg-cream);
+      border: 1px solid var(--forest);
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-forest:hover {
+      background-color: var(--forest-dark);
+    }
+
+    /* ==========================================================================
+       VITRINA PÚBLICA (CATÁLOGO EDITORIAL)
+       ========================================================================== */
+    .public-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .editorial-main {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+      flex: 1;
+    }
+
+    .editorial-header {
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--brass);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .editorial-heading {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .editorial-lead {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      max-width: 620px;
+    }
+
+    .editorial-count {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    /* Grilla de 6 inmuebles */
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .property-card {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-cream);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .property-card:hover {
+      border-color: var(--brass);
+    }
+
+    /* Foto ancha casi al borde de la tarjeta (padding mínimo de 6px) */
+    .property-media-frame {
+      padding: 6px 6px 0 6px;
+    }
+
+    .property-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background-color: var(--bg-sand);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .property-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .property-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .property-kicker-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .property-op {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brass);
+    }
+
+    .property-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brass);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .property-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+
+    .property-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-cream);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .property-zone {
+      font-weight: 500;
+    }
+
+    .property-area {
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .empty-catalog {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-cream);
+      border-radius: var(--radius-lg);
+      padding: 56px 24px;
+      text-align: center;
+      color: var(--ink-secondary);
+    }
+
+    /* ==========================================================================
+       VISTA DE DETALLE DE INMUEBLE (OCUPA LA PÁGINA)
+       ========================================================================== */
+    .detail-page {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 24px 72px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      margin-bottom: 24px;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-cream);
+      border-radius: var(--radius-md);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .back-link:hover {
+      border-color: var(--forest);
+      color: var(--forest);
+    }
+
+    .detail-article {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-cream);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .detail-photo-frame {
+      padding: 8px 8px 0 8px;
+    }
+
+    .detail-photo {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: var(--bg-sand);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .detail-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .detail-body {
+      padding: 28px 32px 34px;
+    }
+
+    .detail-meta-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--brass);
+    }
+
+    .detail-op-zone {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brass);
+    }
+
+    .detail-price {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--brass);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .detail-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .detail-description {
+      font-size: 16px;
+      color: var(--ink-secondary);
+      line-height: 1.7;
+      margin-bottom: 26px;
+      max-width: 720px;
+    }
+
+    .detail-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border-cream);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-paper);
+      margin-bottom: 28px;
+    }
+
+    .detail-spec {
+      padding: 14px 18px;
+      border-right: 1px solid var(--border-cream);
+    }
+
+    .detail-spec:last-child {
+      border-right: none;
+    }
+
+    .detail-spec-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .detail-spec-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .detail-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .whatsapp-cta {
+      height: 46px;
+      padding: 0 24px;
+      background-color: var(--forest);
+      color: var(--bg-cream);
+      border: 1px solid var(--forest);
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background-color 0.15s ease;
+    }
+
+    .whatsapp-cta:hover {
+      background-color: var(--forest-dark);
+    }
+
+    .detail-location-note {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Pie editorial */
+    .editorial-footer {
+      border-top: 1px solid var(--border-cream);
+      background-color: var(--bg-cream);
+      padding: 20px 24px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .editorial-footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       MODAL DE INGRESO AL PANEL (TARJETA CREMA CENTRADA SOBRE LA VITRINA)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(28, 25, 23, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .login-card {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-cream);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 400px;
+      padding: 24px 28px 30px;
+      margin: auto;
+    }
+
+    .login-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .login-close-btn {
+      width: 30px;
+      height: 30px;
+      background: transparent;
+      border: 1px solid var(--border-cream);
+      border-radius: var(--radius-sm);
+      color: var(--ink-secondary);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-close-btn:hover {
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+    }
+
+    .login-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--brass);
+    }
+
+    .login-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 16px;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .field-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--ink-primary);
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .field-input:focus {
+      border-color: var(--forest);
+      background-color: var(--bg-cream);
+    }
+
+    .login-error {
+      padding: 10px 12px;
+      background-color: var(--bg-sand);
+      border: 1px solid var(--brass);
+      border-radius: var(--radius-md);
+      color: var(--ink-primary);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .demo-box {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-cream);
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      color: var(--ink-secondary);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       PANEL DE ADMINISTRACIÓN (BARRA VERDE BOSQUE ARRIBA, SIN BARRA LATERAL)
+       ========================================================================== */
+    .admin-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .admin-nav-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .admin-nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--bg-cream);
+      padding: 7px 14px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      opacity: 0.85;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .admin-nav-btn:hover {
+      opacity: 1;
+      background-color: rgba(255, 252, 247, 0.12);
+    }
+
+    .admin-nav-btn.active {
+      background-color: rgba(255, 252, 247, 0.18);
+      color: var(--bg-cream);
+      font-weight: 600;
+      opacity: 1;
+      box-shadow: inset 0 -2px 0 var(--brass);
+    }
+
+    .admin-user-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--bg-cream);
+      white-space: nowrap;
+    }
+
+    .admin-main {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+      flex: 1;
+    }
+
+    .admin-section-header {
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--brass);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .admin-section-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .admin-section-meta {
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    /* 4 Cifras sobre crema en Inicio */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .kpi-card {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-cream);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    /* Filas anchas de inmuebles recientes en Inicio */
+    .wide-rows-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .wide-property-row {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-cream);
+      border-radius: var(--radius-lg);
+      padding: 12px 20px 12px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .wide-row-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 260px;
+      flex: 1;
+    }
+
+    .wide-row-photo {
+      width: 116px;
+      height: 76px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      background-color: var(--bg-sand);
+      border: 1px solid var(--border-cream);
+      flex-shrink: 0;
+    }
+
+    .wide-row-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .wide-row-op {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brass);
+    }
+
+    .wide-row-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .wide-row-meta {
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .wide-row-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-left: auto;
+    }
+
+    .wide-row-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--brass);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Tarjeta contenedora de tablas editoriales */
+    .editorial-card {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-cream);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead th {
+      padding: 13px 20px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-secondary);
+      background-color: var(--bg-paper);
+      border-bottom: 1px solid var(--border-cream);
+      white-space: nowrap;
+    }
+
+    thead th.num {
+      text-align: right;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border-cream);
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody td {
+      padding: 14px 20px;
+      font-size: 14px;
+      color: var(--ink-primary);
+      vertical-align: middle;
+    }
+
+    .table-prop-cell {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 240px;
+    }
+
+    .table-thumb {
+      width: 64px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      border: 1px solid var(--border-cream);
+      background-color: var(--bg-sand);
+      flex-shrink: 0;
+    }
+
+    .table-prop-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .table-prop-zone {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .table-op-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brass);
+      white-space: nowrap;
+    }
+
+    .table-price {
+      font-weight: 700;
+      color: var(--brass);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Pastillas de estado: Publicado en verde bosque, Oculto en arena */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-published {
+      background-color: var(--forest);
+      color: var(--bg-cream);
+    }
+
+    .status-hidden {
+      background-color: var(--bg-sand);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-strong);
+    }
+
+    /* Control de alternancia Publicado <-> Oculto */
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--forest);
+      background-color: var(--bg-cream);
+    }
+
+    .toggle-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--ink-muted);
+    }
+
+    .toggle-dot.active {
+      background-color: var(--forest);
+    }
+
+    .table-footer-note {
+      padding: 13px 20px;
+      background-color: var(--bg-paper);
+      border-top: 1px solid var(--border-cream);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE DESIGN
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .property-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .top-bar-inner,
+      .editorial-main,
+      .detail-page,
+      .admin-main {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .property-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .editorial-heading {
+        font-size: 24px;
+      }
+
+      .detail-body {
+        padding: 20px 18px 26px;
+      }
+
+      .detail-title {
+        font-size: 22px;
+      }
+
+      .detail-specs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-spec {
+        border-right: none;
+        border-bottom: 1px solid var(--border-cream);
+      }
+
+      .detail-spec:last-child {
+        border-bottom: none;
+      }
+
+      .kpi-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. VITRINA PÚBLICA (CATÁLOGO Y DETALLE DE INMUEBLE)
+       ======================================================================== -->
+  <div id="publicWrapper" class="public-wrapper">
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <button type="button" id="publicBrandHomeBtn" class="brand-lockup" aria-label="Bruma Vitrina">
+          <svg class="brand-logo" viewBox="0 0 38 38" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+            <rect x="0.75" y="0.75" width="36.5" height="36.5" rx="5" fill="#1F4D3A" stroke="#A68456" stroke-width="1.5"></rect>
+            <text x="19" y="24.5" text-anchor="middle" fill="#FFFCF7" font-family="Georgia, Palatino, 'Times New Roman', serif" font-size="16" font-weight="700" letter-spacing="0.04em">BR</text>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-title">Bruma</span>
+            <span class="brand-subtitle" data-i18n="brandSubtitle">Vitrina</span>
+          </span>
+        </button>
+
+        <div class="top-bar-actions">
+          <div id="publicFilterGroup" class="filter-group" role="tablist" aria-label="Operación">
+            <button type="button" class="filter-btn active" data-op="Todas" id="filterAllBtn">Todas</button>
+            <button type="button" class="filter-btn" data-op="Venta" id="filterSaleBtn">Venta</button>
+            <button type="button" class="filter-btn" data-op="Alquiler" id="filterRentBtn">Alquiler</button>
+          </div>
+
+          <div class="lang-switch" role="group" aria-label="Idioma / Language">
+            <button type="button" class="lang-btn active" data-lang="es">ES</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+
+          <button type="button" id="openLoginBtn" class="btn-cream">Panel</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Vista A: Catálogo de 6 inmuebles -->
+    <main id="catalogView" class="editorial-main">
+      <div class="editorial-header">
+        <div>
+          <h1 id="editorialHeading" class="editorial-heading">Casas y apartamentos en Puerto Claro</h1>
+          <p id="editorialLead" class="editorial-lead">Selección residencial de propiedades disponibles para compra y alquiler en los barrios más tranquilos de la ciudad.</p>
+        </div>
+        <span id="catalogCountLabel" class="editorial-count">6 propiedades</span>
+      </div>
+
+      <div id="propertyGrid" class="property-grid">
+        <!-- Tarjetas de inmuebles renderizadas dinámicamente -->
+      </div>
+    </main>
+
+    <!-- Vista B: Detalle de inmueble a página completa -->
+    <section id="detailView" class="detail-page" hidden>
+      <button type="button" id="backToCatalogBtn" class="back-link">
+        <span aria-hidden="true">&larr;</span>
+        <span id="backToCatalogLabel">Volver a la vitrina</span>
+      </button>
+
+      <article id="detailArticle" class="detail-article">
+        <!-- Contenido detallado del inmueble seleccionado -->
+      </article>
+    </section>
+
+    <footer class="editorial-footer">
+      <div class="editorial-footer-inner">
+        <span>Bruma · Casa Editorial de Inmuebles · Puerto Claro</span>
+        <span id="footerEditionLabel">Edición 2026</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       2. TARJETA DE INGRESO AL PANEL (CENTRADA SOBRE LA VITRINA)
+       ======================================================================== -->
+  <div id="loginModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="login-card">
+      <div class="login-card-top">
+        <div class="lang-switch-cream" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn active" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" id="closeLoginModalBtn" class="login-close-btn" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <div class="login-brand-row">
+        <svg class="brand-logo" viewBox="0 0 38 38" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="36.5" height="36.5" rx="5" fill="#1F4D3A" stroke="#A68456" stroke-width="1.5"></rect>
+          <text x="19" y="24.5" text-anchor="middle" fill="#FFFCF7" font-family="Georgia, Palatino, 'Times New Roman', serif" font-size="16" font-weight="700" letter-spacing="0.04em">BR</text>
+        </svg>
+        <div class="brand-text">
+          <div class="brand-title dark">Bruma</div>
+          <div class="brand-subtitle dark" data-i18n="brandSubtitle">Vitrina</div>
+        </div>
+      </div>
+
+      <h2 id="loginModalTitle" class="login-title">Ingresar</h2>
+
+      <form id="loginForm" class="login-form" novalidate>
+        <div class="field-group">
+          <label id="loginUserLabel" for="loginUserInput" class="field-label">Usuario</label>
+          <input type="text" id="loginUserInput" class="field-input" autocomplete="off" spellcheck="false" required />
+        </div>
+
+        <div class="field-group">
+          <label id="loginPassLabel" for="loginPassInput" class="field-label">Clave</label>
+          <input type="password" id="loginPassInput" class="field-input" autocomplete="off" required />
+        </div>
+
+        <div id="loginErrorBox" class="login-error" role="alert" hidden>
+          Usuario o clave incorrectos
+        </div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn-forest" style="width: 100%; margin-top: 4px;">Entrar</button>
+      </form>
+
+      <div id="demoHintBox" class="demo-box">
+        Para probar: usuario DEMO, clave DEMO
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       3. PANEL DE ADMINISTRACIÓN (MISMA PALETA, BARRA VERDE BOSQUE ARRIBA)
+       ======================================================================== -->
+  <div id="adminWrapper" class="admin-wrapper" hidden>
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap;">
+          <div class="brand-lockup" style="cursor: default;">
+            <svg class="brand-logo" viewBox="0 0 38 38" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+              <rect x="0.75" y="0.75" width="36.5" height="36.5" rx="5" fill="#1F4D3A" stroke="#A68456" stroke-width="1.5"></rect>
+              <text x="19" y="24.5" text-anchor="middle" fill="#FFFCF7" font-family="Georgia, Palatino, 'Times New Roman', serif" font-size="16" font-weight="700" letter-spacing="0.04em">BR</text>
+            </svg>
+            <div class="brand-text">
+              <div class="brand-title">Bruma</div>
+              <div class="brand-subtitle" data-i18n="brandSubtitle">Vitrina</div>
+            </div>
+          </div>
+
+          <nav class="admin-nav-group" aria-label="Módulos del panel">
+            <button type="button" class="admin-nav-btn active" data-module="inicio" id="navInicioBtn">Inicio</button>
+            <button type="button" class="admin-nav-btn" data-module="inmuebles" id="navInmueblesBtn">Inmuebles</button>
+            <button type="button" class="admin-nav-btn" data-module="consultas" id="navConsultasBtn">Consultas</button>
+          </nav>
+        </div>
+
+        <div class="top-bar-actions">
+          <span class="admin-user-label">María Rivas</span>
+
+          <div class="lang-switch" role="group" aria-label="Idioma / Language">
+            <button type="button" class="lang-btn active" data-lang="es">ES</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+
+          <button type="button" id="logoutBtn" class="btn-cream">Salir</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="adminMain" class="admin-main">
+      <!-- Contenido dinámico del módulo activo (Inicio, Inmuebles, Consultas) -->
+    </main>
+
+    <footer class="editorial-footer">
+      <div class="editorial-footer-inner">
+        <span>Bruma · Puerto Claro</span>
+        <span id="adminFooterNote">Administración de catálogo · 2026</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         DICCIONARIO BILINGÜE (ESPAÑOL / INGLÉS)
+         ======================================================================== */
+      const I18N = {
+        es: {
+          docTitle: "Bruma — Vitrina",
+          brandSubtitle: "Vitrina",
+          filters: {
+            Todas: "Todas",
+            Venta: "Venta",
+            Alquiler: "Alquiler"
+          },
+          operations: {
+            Venta: "Venta",
+            Alquiler: "Alquiler"
+          },
+          rentSuffix: "/ mes",
+          panelBtn: "Panel",
+          editorialHeading: "Casas y apartamentos en Puerto Claro",
+          editorialLead: "Selección residencial de propiedades disponibles para compra y alquiler en los barrios más tranquilos de la ciudad.",
+          catalogCount: (n) => (n === 1 ? "1 propiedad" : `${n} propiedades`),
+          emptyCatalog: "No hay propiedades publicadas en esta categoría en este momento.",
+          backToCatalog: "Volver a la vitrina",
+          specs: {
+            beds: "Habitaciones",
+            baths: "Baños",
+            area: "Superficie"
+          },
+          whatsappBtn: "WhatsApp · 0412-0000000",
+          whatsappPrefill: (title, zone) =>
+            `Hola Bruma, me interesa la propiedad "${title}" en ${zone}, Puerto Claro.`,
+          detailLocationNote: "Puerto Claro · Atención directa con cita previa",
+          footerEdition: "Edición 2026",
+          loginTitle: "Ingresar",
+          userLabel: "Usuario",
+          passLabel: "Clave",
+          loginError: "Usuario o clave incorrectos",
+          loginSubmit: "Entrar",
+          demoHint: "Para probar: usuario DEMO, clave DEMO",
+          nav: {
+            inicio: "Inicio",
+            inmuebles: "Inmuebles",
+            consultas: "Consultas"
+          },
+          logout: "Salir",
+          kpi: {
+            published: "Publicados",
+            publishedSub: "Visibles en vitrina",
+            forSale: "En venta",
+            forSaleSub: "Activos en catálogo",
+            forRent: "En alquiler",
+            forRentSub: "Activos en catálogo",
+            inquiriesMonth: "Consultas del mes",
+            inquiriesMonthSub: "Diciembre 2026"
+          },
+          recentProperties: "Inmuebles recientes",
+          recentPropertiesMeta: "Orden editorial del catálogo",
+          propertiesTitle: "Catálogo de inmuebles",
+          propertiesMeta: (pub, total) => `${pub} de ${total} publicados en vitrina`,
+          propertiesFooterNote: "Al ocultar un inmueble desaparece de la vitrina pública durante esta visita.",
+          inquiriesTitle: "Consultas recibidas",
+          inquiriesMeta: (n) => `${n} mensajes registrados en 2026`,
+          inquiriesFooterNote: "Mensajes recibidos desde la vitrina pública.",
+          cols: {
+            property: "Inmueble",
+            operation: "Operación",
+            price: "Precio",
+            status: "Estado",
+            control: "Visibilidad",
+            sender: "Interesado",
+            date: "Fecha",
+            message: "Mensaje"
+          },
+          status: {
+            published: "Publicado",
+            hidden: "Oculto"
+          },
+          toggleLabel: {
+            hide: "Ocultar",
+            publish: "Publicar"
+          },
+          adminFooterNote: "Administración de catálogo · 2026"
+        },
+        en: {
+          docTitle: "Bruma — Showcase",
+          brandSubtitle: "Showcase",
+          filters: {
+            Todas: "All",
+            Venta: "Sale",
+            Alquiler: "Rent"
+          },
+          operations: {
+            Venta: "Sale",
+            Alquiler: "Rent"
+          },
+          rentSuffix: "/ mo",
+          panelBtn: "Dashboard",
+          editorialHeading: "Houses and apartments in Puerto Claro",
+          editorialLead: "A curated residential selection available for purchase and lease across the quietest neighborhoods in town.",
+          catalogCount: (n) => (n === 1 ? "1 property" : `${n} properties`),
+          emptyCatalog: "No properties are currently published in this category.",
+          backToCatalog: "Back to showcase",
+          specs: {
+            beds: "Bedrooms",
+            baths: "Bathrooms",
+            area: "Area"
+          },
+          whatsappBtn: "WhatsApp · 0412-0000000",
+          whatsappPrefill: (title, zone) =>
+            `Hello Bruma, I am interested in "${title}" in ${zone}, Puerto Claro.`,
+          detailLocationNote: "Puerto Claro · Direct inquiries by appointment",
+          footerEdition: "2026 Edition",
+          loginTitle: "Sign in",
+          userLabel: "Username",
+          passLabel: "Password",
+          loginError: "Wrong username or password",
+          loginSubmit: "Sign in",
+          demoHint: "To try it: username DEMO, password DEMO",
+          nav: {
+            inicio: "Home",
+            inmuebles: "Properties",
+            consultas: "Inquiries"
+          },
+          logout: "Sign out",
+          kpi: {
+            published: "Published",
+            publishedSub: "Visible in showcase",
+            forSale: "For sale",
+            forSaleSub: "Active in catalog",
+            forRent: "For rent",
+            forRentSub: "Active in catalog",
+            inquiriesMonth: "Monthly inquiries",
+            inquiriesMonthSub: "December 2026"
+          },
+          recentProperties: "Recent properties",
+          recentPropertiesMeta: "Editorial catalog order",
+          propertiesTitle: "Property catalog",
+          propertiesMeta: (pub, total) => `${pub} of ${total} published in showcase`,
+          propertiesFooterNote: "Hiding a property immediately removes it from the public showcase during this visit.",
+          inquiriesTitle: "Received inquiries",
+          inquiriesMeta: (n) => `${n} messages recorded in 2026`,
+          inquiriesFooterNote: "Messages received from the public showcase.",
+          cols: {
+            property: "Property",
+            operation: "Operation",
+            price: "Price",
+            status: "Status",
+            control: "Visibility",
+            sender: "Contact",
+            date: "Date",
+            message: "Message"
+          },
+          status: {
+            published: "Published",
+            hidden: "Hidden"
+          },
+          toggleLabel: {
+            hide: "Hide",
+            publish: "Publish"
+          },
+          adminFooterNote: "Catalog administration · 2026"
+        }
+      };
+
+      /* ========================================================================
+         CATÁLOGO DE SEIS INMUEBLES EN PUERTO CLARO
+         Zonas inventadas (no se traducen): El Prado, Loma Alta, Ribera, Centro,
+         El Parque y Mirador. Tres en venta y tres en alquiler.
+         ======================================================================== */
+      const INMUEBLES = [
+        {
+          id: "b1",
+          foto: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=80",
+          operacion: "Venta",
+          precio: 185000,
+          zona: "El Prado",
+          metros: 235,
+          habitaciones: 4,
+          banos: 3,
+          publicado: true,
+          tituloEs: "Casa blanca con jardín interior y galería",
+          tituloEn: "White house with inner garden and gallery",
+          descEs: "Residencia luminosa de dos plantas con sala abierta hacia el jardín posterior, cocina de madera clara y estudio independiente en calle arbolada de El Prado.",
+          descEn: "Bright two-story residence with an open living room facing the rear garden, light wood kitchen, and independent study on a tree-lined street in El Prado."
+        },
+        {
+          id: "b2",
+          foto: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
+          operacion: "Alquiler",
+          precio: 1450,
+          zona: "Loma Alta",
+          metros: 280,
+          habitaciones: 4,
+          banos: 4,
+          publicado: true,
+          tituloEs: "Residencia con terraza y piscina rodeada de vegetación",
+          tituloEn: "Residence with terrace and pool surrounded by greenery",
+          descEs: "Propiedad amplia con ventanales corredizos, área social integrada al patio y vista despejada hacia las colinas de Loma Alta.",
+          descEn: "Spacious home with sliding floor-to-ceiling glass doors, social area integrated with the patio, and open views toward the hills of Loma Alta."
+        },
+        {
+          id: "b3",
+          foto: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80",
+          operacion: "Alquiler",
+          precio: 950,
+          zona: "Ribera",
+          metros: 108,
+          habitaciones: 2,
+          banos: 2,
+          publicado: true,
+          tituloEs: "Apartamento renovado con pisos de roble y balcón",
+          tituloEn: "Renovated apartment with oak floors and balcony",
+          descEs: "Espacio cálido con carpintería a medida, cocina equipada y ventilación cruzada a pocos pasos del paseo peatonal de Ribera.",
+          descEn: "Warm interior featuring custom millwork, equipped kitchen, and cross ventilation just steps from the pedestrian promenade in Ribera."
+        },
+        {
+          id: "b4",
+          foto: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+          operacion: "Venta",
+          precio: 265000,
+          zona: "Mirador",
+          metros: 310,
+          habitaciones: 4,
+          banos: 4,
+          publicado: true,
+          tituloEs: "Casa de líneas limpias con vista abierta a la bahía",
+          tituloEn: "Clean-lined house with open bay views",
+          descEs: "Arquitectura sobria en piedra y concreto blanco, con terraza alta, sala de lectura y jardín delantero en la parte alta de Mirador.",
+          descEn: "Restrained stone and white concrete architecture featuring an upper terrace, reading room, and front garden in upper Mirador."
+        },
+        {
+          id: "b5",
+          foto: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
+          operacion: "Venta",
+          precio: 320000,
+          zona: "El Parque",
+          metros: 350,
+          habitaciones: 5,
+          banos: 4,
+          publicado: true,
+          tituloEs: "Casa quinta de tres niveles frente al arbolado",
+          tituloEn: "Three-level residence facing the park trees",
+          descEs: "Inmueble familiar con terrazas escalonadas, habitación principal con vestier, área de servicio y estacionamiento techado frente a El Parque.",
+          descEn: "Family home with tiered terraces, primary suite with walk-in closet, service quarters, and covered parking facing El Parque."
+        },
+        {
+          id: "b6",
+          foto: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1200&q=80",
+          operacion: "Alquiler",
+          precio: 780,
+          zona: "Centro",
+          metros: 84,
+          habitaciones: 2,
+          banos: 1,
+          publicado: true,
+          tituloEs: "Apartamento luminoso en edificio clásico de baja altura",
+          tituloEn: "Sunlit apartment in classic low-rise building",
+          descEs: "Unidad silenciosa con techos altos, cocina actualizada y ventanales hacia un patio interior tranquilo en el casco histórico de Centro.",
+          descEn: "Quiet apartment with high ceilings, updated kitchen, and tall windows overlooking a peaceful inner courtyard in Centro."
+        }
+      ];
+
+      /* ========================================================================
+         CONSULTAS DE CLIENTES (5 MENSAJES INVENTADOS EN 2026)
+         ======================================================================== */
+      const CONSULTAS = [
+        {
+          id: "c1",
+          nombre: "Andrés Galindo",
+          inmuebleId: "b1",
+          fecha: "10/12/2026",
+          fraseEs: "Quisiera coordinar una visita este sábado por la mañana para conocer la casa de El Prado.",
+          fraseEn: "I would like to schedule a visit this Saturday morning to see the house in El Prado."
+        },
+        {
+          id: "c2",
+          nombre: "Valeria Ochoa",
+          inmuebleId: "b3",
+          fecha: "08/12/2026",
+          fraseEs: "¿El canon mensual del apartamento en Ribera incluye el mantenimiento del edificio y el puesto fijo?",
+          fraseEn: "Does the monthly rent for the apartment in Ribera include building maintenance and the parking spot?"
+        },
+        {
+          id: "c3",
+          nombre: "Rodrigo Peñaloza",
+          inmuebleId: "b4",
+          fecha: "04/12/2026",
+          fraseEs: "Estamos interesados en una compra directa en Mirador y nos gustaría revisar los planos.",
+          fraseEn: "We are interested in a direct purchase in Mirador and would like to review the floor plans."
+        },
+        {
+          id: "c4",
+          nombre: "Camila Berroterán",
+          inmuebleId: "b6",
+          fecha: "29/11/2026",
+          fraseEs: "Busco alquilar en Centro a partir de enero; agradezco me indiquen los requisitos.",
+          fraseEn: "I am looking to rent in Centro starting January; please let me know the lease requirements."
+        },
+        {
+          id: "c5",
+          nombre: "Mateo Solórzano",
+          inmuebleId: "b2",
+          fecha: "21/11/2026",
+          fraseEs: "¿La residencia de Loma Alta se entrega con línea blanca o completamente sin equipar?",
+          fraseEn: "Is the residence in Loma Alta leased with kitchen appliances or completely unfurnished?"
+        }
+      ];
+
+      /* ========================================================================
+         ESTADO DE LA SESIÓN (AL RECARGAR VUELVE AL ESPAÑOL Y A LA VITRINA)
+         ======================================================================== */
+      const state = {
+        lang: "es",
+        publicFilter: "Todas", // "Todas" | "Venta" | "Alquiler"
+        selectedPropId: null,  // null = catálogo; id = vista detalle a página completa
+        isAuthenticated: false,
+        adminModule: "inicio"  // "inicio" | "inmuebles" | "consultas"
+      };
+
+      function t() {
+        return I18N[state.lang];
+      }
+
+      /* ========================================================================
+         UTILIDADES DE FORMATO
+         ======================================================================== */
+      function formatPrice(prop) {
+        const formatted = Math.round(prop.precio)
+          .toString()
+          .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        if (prop.operacion === "Alquiler") {
+          return `$ ${formatted} ${t().rentSuffix}`;
+        }
+        return `$ ${formatted}`;
+      }
+
+      function getTitle(prop) {
+        return state.lang === "en" ? prop.tituloEn : prop.tituloEs;
+      }
+
+      function getDesc(prop) {
+        return state.lang === "en" ? prop.descEn : prop.descEs;
+      }
+
+      function getOpLabel(op) {
+        return t().operations[op] || op;
+      }
+
+      function getInquiryText(item) {
+        return state.lang === "en" ? item.fraseEn : item.fraseEs;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* ========================================================================
+         RENDERIZADO DE VITRINA PÚBLICA (CATÁLOGO Y DETALLE A PÁGINA COMPLETA)
+         ======================================================================== */
+      const catalogView = document.getElementById("catalogView");
+      const detailView = document.getElementById("detailView");
+      const propertyGrid = document.getElementById("propertyGrid");
+      const catalogCountLabel = document.getElementById("catalogCountLabel");
+      const detailArticle = document.getElementById("detailArticle");
+
+      function showCatalogView() {
+        state.selectedPropId = null;
+        detailView.hidden = true;
+        catalogView.hidden = false;
+        renderCatalogGrid();
+      }
+
+      function showDetailView(propId) {
+        const prop = INMUEBLES.find((p) => p.id === propId);
+        if (!prop) return;
+
+        state.selectedPropId = propId;
+        catalogView.hidden = true;
+        detailView.hidden = false;
+        renderDetailPage(prop);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderCatalogGrid() {
+        const tr = t();
+        const visible = INMUEBLES.filter((prop) => {
+          if (!prop.publicado) return false;
+          if (state.publicFilter === "Todas") return true;
+          return prop.operacion === state.publicFilter;
+        });
+
+        catalogCountLabel.textContent = tr.catalogCount(visible.length);
+
+        if (visible.length === 0) {
+          propertyGrid.style.display = "block";
+          propertyGrid.innerHTML = `<div class="empty-catalog">${escapeHtml(tr.emptyCatalog)}</div>`;
+          return;
+        }
+
+        propertyGrid.style.display = "grid";
+        propertyGrid.innerHTML = visible.map((prop) => {
+          const title = getTitle(prop);
+          const opLabel = getOpLabel(prop.operacion);
+
+          return `
+            <article class="property-card" data-prop-id="${escapeHtml(prop.id)}" tabindex="0" role="button" aria-label="${escapeHtml(title)}">
+              <div class="property-media-frame">
+                <div class="property-media">
+                  <img src="${escapeHtml(prop.foto)}" alt="${escapeHtml(title)}" loading="lazy" />
+                </div>
+              </div>
+              <div class="property-body">
+                <div class="property-kicker-row">
+                  <span class="property-op">${escapeHtml(opLabel)}</span>
+                  <span class="property-price">${escapeHtml(formatPrice(prop))}</span>
+                </div>
+                <h2 class="property-title">${escapeHtml(title)}</h2>
+                <div class="property-footer">
+                  <span class="property-zone">${escapeHtml(prop.zona)}</span>
+                  <span class="property-area">${prop.metros} m²</span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        propertyGrid.querySelectorAll(".property-card").forEach((card) => {
+          const open = () => showDetailView(card.getAttribute("data-prop-id"));
+          card.addEventListener("click", open);
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              open();
+            }
+          });
+        });
+      }
+
+      function renderDetailPage(prop) {
+        const tr = t();
+        const title = getTitle(prop);
+        const desc = getDesc(prop);
+        const opLabel = getOpLabel(prop.operacion);
+        const waText = encodeURIComponent(tr.whatsappPrefill(title, prop.zona));
+        const waHref = `https://wa.me/584120000000?text=${waText}`;
+
+        detailArticle.innerHTML = `
+          <div class="detail-photo-frame">
+            <div class="detail-photo">
+              <img src="${escapeHtml(prop.foto)}" alt="${escapeHtml(title)}" />
+            </div>
+          </div>
+          <div class="detail-body">
+            <div class="detail-meta-top">
+              <div class="detail-op-zone">
+                <span>${escapeHtml(opLabel)}</span>
+                <span>·</span>
+                <span>${escapeHtml(prop.zona)}</span>
+              </div>
+              <div class="detail-price">${escapeHtml(formatPrice(prop))}</div>
+            </div>
+
+            <h1 class="detail-title">${escapeHtml(title)}</h1>
+            <p class="detail-description">${escapeHtml(desc)}</p>
+
+            <div class="detail-specs-grid">
+              <div class="detail-spec">
+                <div class="detail-spec-label">${escapeHtml(tr.specs.beds)}</div>
+                <div class="detail-spec-value">${prop.habitaciones}</div>
+              </div>
+              <div class="detail-spec">
+                <div class="detail-spec-label">${escapeHtml(tr.specs.baths)}</div>
+                <div class="detail-spec-value">${prop.banos}</div>
+              </div>
+              <div class="detail-spec">
+                <div class="detail-spec-label">${escapeHtml(tr.specs.area)}</div>
+                <div class="detail-spec-value">${prop.metros} m²</div>
+              </div>
+            </div>
+
+            <div class="detail-cta-row">
+              <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="whatsapp-cta">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span>${escapeHtml(tr.whatsappBtn)}</span>
+              </a>
+              <span class="detail-location-note">${escapeHtml(tr.detailLocationNote)}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // Eventos de filtros y navegación en vitrina pública
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.publicFilter = btn.getAttribute("data-op");
+          document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          showCatalogView();
+        });
+      });
+
+      document.getElementById("publicBrandHomeBtn").addEventListener("click", showCatalogView);
+      document.getElementById("backToCatalogBtn").addEventListener("click", showCatalogView);
+
+      /* ========================================================================
+         MODAL DE INGRESO AL PANEL (TARJETA CREMA CENTRADA)
+         ======================================================================== */
+      const loginModalBackdrop = document.getElementById("loginModalBackdrop");
+      const openLoginBtn = document.getElementById("openLoginBtn");
+      const closeLoginModalBtn = document.getElementById("closeLoginModalBtn");
+      const loginForm = document.getElementById("loginForm");
+      const loginUserInput = document.getElementById("loginUserInput");
+      const loginPassInput = document.getElementById("loginPassInput");
+      const loginErrorBox = document.getElementById("loginErrorBox");
+
+      function openLoginModal() {
+        loginForm.reset();
+        loginErrorBox.hidden = true;
+        loginModalBackdrop.classList.add("open");
+        loginUserInput.focus();
+      }
+
+      function closeLoginModal() {
+        loginModalBackdrop.classList.remove("open");
+        loginErrorBox.hidden = true;
+      }
+
+      openLoginBtn.addEventListener("click", openLoginModal);
+      closeLoginModalBtn.addEventListener("click", closeLoginModal);
+      loginModalBackdrop.addEventListener("click", (e) => {
+        if (e.target === loginModalBackdrop) closeLoginModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && loginModalBackdrop.classList.contains("open")) {
+          closeLoginModal();
+        }
+      });
+
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (loginUserInput.value === "DEMO" && loginPassInput.value === "DEMO") {
+          closeLoginModal();
+          enterAdmin();
+        } else {
+          loginErrorBox.textContent = t().loginError;
+          loginErrorBox.hidden = false;
+        }
+      });
+
+      loginUserInput.addEventListener("input", () => {
+        if (!loginErrorBox.hidden) loginErrorBox.hidden = true;
+      });
+
+      loginPassInput.addEventListener("input", () => {
+        if (!loginErrorBox.hidden) loginErrorBox.hidden = true;
+      });
+
+      /* ========================================================================
+         PANEL DE ADMINISTRACIÓN (INICIO, INMUEBLES, CONSULTAS)
+         ======================================================================== */
+      const publicWrapper = document.getElementById("publicWrapper");
+      const adminWrapper = document.getElementById("adminWrapper");
+      const adminMain = document.getElementById("adminMain");
+      const logoutBtn = document.getElementById("logoutBtn");
+
+      function enterAdmin() {
+        state.isAuthenticated = true;
+        publicWrapper.hidden = true;
+        adminWrapper.hidden = false;
+        navigateAdmin("inicio");
+      }
+
+      function exitAdmin() {
+        state.isAuthenticated = false;
+        adminWrapper.hidden = true;
+        publicWrapper.hidden = false;
+        // Si el inmueble detallado fue ocultado, volver al catálogo
+        if (state.selectedPropId) {
+          const current = INMUEBLES.find((p) => p.id === state.selectedPropId);
+          if (!current || !current.publicado) {
+            showCatalogView();
+            return;
+          }
+          renderDetailPage(current);
+        } else {
+          renderCatalogGrid();
+        }
+      }
+
+      logoutBtn.addEventListener("click", exitAdmin);
+
+      function navigateAdmin(mod) {
+        state.adminModule = mod;
+        document.querySelectorAll(".admin-nav-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-module") === mod);
+        });
+
+        if (mod === "inicio") renderAdminInicio();
+        else if (mod === "inmuebles") renderAdminInmuebles();
+        else if (mod === "consultas") renderAdminConsultas();
+      }
+
+      document.querySelectorAll(".admin-nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          navigateAdmin(btn.getAttribute("data-module"));
+        });
+      });
+
+      // Módulo 1: Inicio (4 cifras sobre crema + filas anchas con foto a la izquierda)
+      function renderAdminInicio() {
+        const tr = t();
+        const publicados = INMUEBLES.filter((p) => p.publicado).length;
+        const enVenta = INMUEBLES.filter((p) => p.publicado && p.operacion === "Venta").length;
+        const enAlquiler = INMUEBLES.filter((p) => p.publicado && p.operacion === "Alquiler").length;
+        const consultasMes = CONSULTAS.length;
+
+        const wideRowsHtml = INMUEBLES.map((prop) => {
+          const title = getTitle(prop);
+          const statusClass = prop.publicado ? "status-published" : "status-hidden";
+          const statusLabel = prop.publicado ? tr.status.published : tr.status.hidden;
+
+          return `
+            <div class="wide-property-row">
+              <div class="wide-row-left">
+                <img class="wide-row-photo" src="${escapeHtml(prop.foto)}" alt="${escapeHtml(title)}" />
+                <div class="wide-row-info">
+                  <span class="wide-row-op">${escapeHtml(getOpLabel(prop.operacion))}</span>
+                  <div class="wide-row-title">${escapeHtml(title)}</div>
+                  <div class="wide-row-meta">${escapeHtml(prop.zona)} · ${prop.habitaciones} hab. · ${prop.banos} baños · ${prop.metros} m²</div>
+                </div>
+              </div>
+              <div class="wide-row-right">
+                <span class="wide-row-price">${escapeHtml(formatPrice(prop))}</span>
+                <span class="status-pill ${statusClass}">${escapeHtml(statusLabel)}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        adminMain.innerHTML = `
+          <section class="kpi-grid" aria-label="${escapeHtml(tr.nav.inicio)}">
+            <div class="kpi-card">
+              <div class="kpi-label">${escapeHtml(tr.kpi.published)}</div>
+              <div class="kpi-value">${publicados}</div>
+              <div class="kpi-sub">${escapeHtml(tr.kpi.publishedSub)}</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">${escapeHtml(tr.kpi.forSale)}</div>
+              <div class="kpi-value">${enVenta}</div>
+              <div class="kpi-sub">${escapeHtml(tr.kpi.forSaleSub)}</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">${escapeHtml(tr.kpi.forRent)}</div>
+              <div class="kpi-value">${enAlquiler}</div>
+              <div class="kpi-sub">${escapeHtml(tr.kpi.forRentSub)}</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">${escapeHtml(tr.kpi.inquiriesMonth)}</div>
+              <div class="kpi-value">${consultasMes}</div>
+              <div class="kpi-sub">${escapeHtml(tr.kpi.inquiriesMonthSub)}</div>
+            </div>
+          </section>
+
+          <section>
+            <div class="admin-section-header">
+              <h2 class="admin-section-title">${escapeHtml(tr.recentProperties)}</h2>
+              <span class="admin-section-meta">${escapeHtml(tr.recentPropertiesMeta)}</span>
+            </div>
+            <div class="wide-rows-list">
+              ${wideRowsHtml}
+            </div>
+          </section>
+        `;
+      }
+
+      // Módulo 2: Inmuebles (6 propiedades + control Publicado <-> Oculto)
+      function renderAdminInmuebles() {
+        const tr = t();
+        const publicados = INMUEBLES.filter((p) => p.publicado).length;
+
+        const rowsHtml = INMUEBLES.map((prop) => {
+          const title = getTitle(prop);
+          const statusClass = prop.publicado ? "status-published" : "status-hidden";
+          const statusLabel = prop.publicado ? tr.status.published : tr.status.hidden;
+          const toggleText = prop.publicado ? tr.toggleLabel.hide : tr.toggleLabel.publish;
+
+          return `
+            <tr>
+              <td>
+                <div class="table-prop-cell">
+                  <img class="table-thumb" src="${escapeHtml(prop.foto)}" alt="${escapeHtml(title)}" />
+                  <div>
+                    <div class="table-prop-title">${escapeHtml(title)}</div>
+                    <div class="table-prop-zone">${escapeHtml(prop.zona)} · ${prop.metros} m²</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="table-op-label">${escapeHtml(getOpLabel(prop.operacion))}</span></td>
+              <td class="table-price">${escapeHtml(formatPrice(prop))}</td>
+              <td><span class="status-pill ${statusClass}">${escapeHtml(statusLabel)}</span></td>
+              <td>
+                <button type="button" class="toggle-btn" data-toggle-id="${escapeHtml(prop.id)}">
+                  <span class="toggle-dot ${prop.publicado ? "active" : ""}"></span>
+                  <span>${escapeHtml(toggleText)}</span>
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        adminMain.innerHTML = `
+          <div class="admin-section-header">
+            <h1 class="admin-section-title">${escapeHtml(tr.propertiesTitle)}</h1>
+            <span class="admin-section-meta">${escapeHtml(tr.propertiesMeta(publicados, INMUEBLES.length))}</span>
+          </div>
+
+          <div class="editorial-card">
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>${escapeHtml(tr.cols.property)}</th>
+                    <th>${escapeHtml(tr.cols.operation)}</th>
+                    <th class="num">${escapeHtml(tr.cols.price)}</th>
+                    <th>${escapeHtml(tr.cols.status)}</th>
+                    <th>${escapeHtml(tr.cols.control)}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsHtml}
+                </tbody>
+              </table>
+            </div>
+            <div class="table-footer-note">
+              ${escapeHtml(tr.propertiesFooterNote)}
+            </div>
+          </div>
+        `;
+
+        adminMain.querySelectorAll(".toggle-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-toggle-id");
+            const prop = INMUEBLES.find((p) => p.id === id);
+            if (!prop) return;
+            prop.publicado = !prop.publicado;
+            renderAdminInmuebles();
+          });
+        });
+      }
+
+      // Módulo 3: Consultas (5 mensajes inventados ligados a inmuebles)
+      function renderAdminConsultas() {
+        const tr = t();
+
+        const rowsHtml = CONSULTAS.map((item) => {
+          const prop = INMUEBLES.find((p) => p.id === item.inmuebleId);
+          const propTitle = prop ? getTitle(prop) : "—";
+          const propZone = prop ? prop.zona : "";
+
+          return `
+            <tr>
+              <td style="font-weight: 600; white-space: nowrap;">${escapeHtml(item.nombre)}</td>
+              <td>
+                <div class="table-prop-title">${escapeHtml(propTitle)}</div>
+                <div class="table-prop-zone">${escapeHtml(propZone)}</div>
+              </td>
+              <td class="num" style="color: var(--ink-secondary);">${escapeHtml(item.fecha)}</td>
+              <td style="color: var(--ink-secondary); max-width: 440px;">${escapeHtml(getInquiryText(item))}</td>
+            </tr>
+          `;
+        }).join("");
+
+        adminMain.innerHTML = `
+          <div class="admin-section-header">
+            <h1 class="admin-section-title">${escapeHtml(tr.inquiriesTitle)}</h1>
+            <span class="admin-section-meta">${escapeHtml(tr.inquiriesMeta(CONSULTAS.length))}</span>
+          </div>
+
+          <div class="editorial-card">
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>${escapeHtml(tr.cols.sender)}</th>
+                    <th>${escapeHtml(tr.cols.property)}</th>
+                    <th>${escapeHtml(tr.cols.date)}</th>
+                    <th>${escapeHtml(tr.cols.message)}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsHtml}
+                </tbody>
+              </table>
+            </div>
+            <div class="table-footer-note">
+              ${escapeHtml(tr.inquiriesFooterNote)}
+            </div>
+          </div>
+        `;
+      }
+
+      /* ========================================================================
+         CONTROL GLOBAL DE IDIOMA (ES | EN)
+         ======================================================================== */
+      function setLanguage(lang) {
+        if (lang !== "es" && lang !== "en") return;
+        state.lang = lang;
+        document.documentElement.lang = lang;
+
+        const tr = t();
+        document.title = tr.docTitle;
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+        });
+
+        document.querySelectorAll("[data-i18n='brandSubtitle']").forEach((el) => {
+          el.textContent = tr.brandSubtitle;
+        });
+
+        // Vitrina pública
+        document.getElementById("filterAllBtn").textContent = tr.filters.Todas;
+        document.getElementById("filterSaleBtn").textContent = tr.filters.Venta;
+        document.getElementById("filterRentBtn").textContent = tr.filters.Alquiler;
+        document.getElementById("openLoginBtn").textContent = tr.panelBtn;
+        document.getElementById("editorialHeading").textContent = tr.editorialHeading;
+        document.getElementById("editorialLead").textContent = tr.editorialLead;
+        document.getElementById("backToCatalogLabel").textContent = tr.backToCatalog;
+        document.getElementById("footerEditionLabel").textContent = tr.footerEdition;
+
+        // Modal de ingreso
+        document.getElementById("loginModalTitle").textContent = tr.loginTitle;
+        document.getElementById("loginUserLabel").textContent = tr.userLabel;
+        document.getElementById("loginPassLabel").textContent = tr.passLabel;
+        document.getElementById("loginErrorBox").textContent = tr.loginError;
+        document.getElementById("loginSubmitBtn").textContent = tr.loginSubmit;
+        document.getElementById("demoHintBox").textContent = tr.demoHint;
+
+        // Panel de administración
+        document.getElementById("navInicioBtn").textContent = tr.nav.inicio;
+        document.getElementById("navInmueblesBtn").textContent = tr.nav.inmuebles;
+        document.getElementById("navConsultasBtn").textContent = tr.nav.consultas;
+        document.getElementById("logoutBtn").textContent = tr.logout;
+        document.getElementById("adminFooterNote").textContent = tr.adminFooterNote;
+
+        if (state.isAuthenticated) {
+          navigateAdmin(state.adminModule);
+        } else if (state.selectedPropId) {
+          const prop = INMUEBLES.find((p) => p.id === state.selectedPropId);
+          if (prop) renderDetailPage(prop);
+        } else {
+          renderCatalogGrid();
+        }
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setLanguage(btn.getAttribute("data-lang"));
+        });
+      });
+
+      // Inicializar en español y en la vitrina pública
+      setLanguage("es");
+    })();
+  </script>
+</body>
+</html>
